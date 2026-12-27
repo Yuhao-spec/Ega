@@ -1,0 +1,6 @@
+{
+  "name": "AniDonghua",
+  "description": "Aplikasi streaming Anime & Donghua Sub Indo terlengkap dengan Google Sign-In, pemutar video ExoPlayer, edit profil kustom, dan sistem naik level wibu/otaku.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

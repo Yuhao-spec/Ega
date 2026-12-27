@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">AniDonghua</string>
+    <string name="app_tagline">Streaming Anime &amp; Donghua Sub Indo</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="sign_in_subtitle">Sinkronkan riwayat tontonan, daftar tonton, edit profil, dan raih EXP untuk naik level wibu!</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_donghua">Donghua</string>
+    <string name="nav_anime">Anime</string>
+    <string name="nav_library">Koleksi</string>
+    <string name="nav_profile">Profil</string>
+    <string name="action_watch">Tonton Sekarang</string>
+    <string name="action_add_watchlist">Daftar Tonton</string>
+    <string name="action_in_watchlist">Tersimpan</string>
+    <string name="action_edit_profile">Edit Profil</string>
+    <string name="action_save">Simpan Perubahan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_sign_out">Keluar Akun</string>
+    <string name="sub_indo_badge">SUB INDO</string>
+    <string name="level_title">Level Wibu</string>
+    <string name="exp_title">Poin Pengalaman (EXP)</string>
+    <string name="search_placeholder">Cari judul anime atau donghua…</string>
+</resources>

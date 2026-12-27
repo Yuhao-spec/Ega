@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with gamified Otaku/Wibu leveling progression, custom avatar, bio, and stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The Firebase Auth UID of the user." },
+        "email": { "type": "string", "description": "User email address." },
+        "displayName": { "type": "string", "description": "User display name / nickname." },
+        "avatarId": { "type": "string", "description": "Avatar preset ID or custom avatar." },
+        "bio": { "type": "string", "description": "User bio or favorite quote." },
+        "favoriteGenre": { "type": "string", "description": "User favorite genre or cultivation style." },
+        "level": { "type": "integer", "description": "User level (e.g. 1 to 100)." },
+        "currentExp": { "type": "integer", "description": "Current experience points." },
+        "totalEpisodesWatched": { "type": "integer", "description": "Count of total episodes watched." },
+        "title": { "type": "string", "description": "Unlocked honorary title." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account profile creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Profile last update timestamp." }
+      },
+      "required": ["userId", "displayName", "level", "currentExp", "createdAt", "updatedAt"]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "Anime or Donghua saved to user's personal watchlist.",
+      "type": "object",
+      "properties": {
+        "animeId": { "type": "string", "description": "Unique ID of the series." },
+        "title": { "type": "string", "description": "Title of the series." },
+        "coverUrl": { "type": "string", "description": "Poster thumbnail image URL." },
+        "category": { "type": "string", "description": "ANIME or DONGHUA." },
+        "addedAt": { "type": "string", "format": "date-time", "description": "Timestamp when added." }
+      },
+      "required": ["animeId", "title", "category", "addedAt"]
+    },
+    "WatchHistoryItem": {
+      "title": "WatchHistoryItem",
+      "description": "Playback progress tracking for recently watched episodes.",
+      "type": "object",
+      "properties": {
+        "animeId": { "type": "string", "description": "Unique ID of the series." },
+        "title": { "type": "string", "description": "Title of the series." },
+        "episodeNumber": { "type": "integer", "description": "Episode number." },
+        "playbackPositionMs": { "type": "integer", "description": "Last playback position in milliseconds." },
+        "durationMs": { "type": "integer", "description": "Total duration in milliseconds." },
+        "watchedAt": { "type": "string", "format": "date-time", "description": "Timestamp of viewing." }
+      },
+      "required": ["animeId", "title", "episodeNumber", "watchedAt"]
+    },
+    "UserReview": {
+      "title": "UserReview",
+      "description": "Community episode/series review and star rating.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Author UID." },
+        "animeId": { "type": "string", "description": "Target series ID." },
+        "userName": { "type": "string", "description": "Author name." },
+        "userAvatar": { "type": "string", "description": "Author avatar." },
+        "userLevel": { "type": "integer", "description": "Author user level." },
+        "rating": { "type": "integer", "description": "Star rating 1 to 5." },
+        "comment": { "type": "string", "description": "Review commentary text." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp." }
+      },
+      "required": ["userId", "animeId", "rating", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles with leveling progress and customization."
+    },
+    "/users/{userId}/watchlist/{animeId}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "User personal watchlist items."
+    },
+    "/users/{userId}/history/{animeId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryItem" },
+      "description": "User watch history."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/UserReview" },
+      "description": "Community user reviews."
+    }
+  }
+}
